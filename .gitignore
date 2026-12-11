@@ -11,4 +11,5 @@ deploy-cloudflare.ps1
 cf-stage/
 .wrangler/
 cf-*.txt
+PHIEN-LAM-VIEC.md
 
