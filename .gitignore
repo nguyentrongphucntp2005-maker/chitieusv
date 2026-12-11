@@ -7,3 +7,8 @@ start.bat
 bai_thuc_hanh_5/
 deploy-log*.txt
 state*.txt
+deploy-cloudflare.ps1
+cf-stage/
+.wrangler/
+cf-*.txt
+
