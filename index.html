@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề tài 1: Quản Lý Chi Tiêu Của Sinh Viên — Khảo Sát &amp; Công Cụ Hỗ Trợ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#top" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </span>
+        <span>ChiTieu<span class="logo-accent">SV</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng">
+        <a href="#macro">Dữ liệu vĩ mô</a>
+        <a href="#survey">Khảo sát &amp; Nhật ký</a>
+        <a href="#causes">Nguyên nhân thiếu hụt</a>
+        <a href="#tools">Công cụ hỗ trợ</a>
+        <a href="#sources">Nguồn</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#survey" class="btn btn-primary btn-sm hide-sm">Nhập khảo sát</a>
+        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge-topic">Đề tài 1 · Nghiên cứu &amp; Giải pháp tài chính sinh viên</span>
+          <h1>Quản lý chi tiêu của sinh viên: Từ <span class="gradient-text">khảo sát thực tế</span> đến công cụ kiểm soát dòng tiền</h1>
+          <p class="hero-desc">
+            Tổng hợp khảo sát thói quen chi tiêu và nhật ký thu – chi ẩn danh của sinh viên, đối chiếu với
+            <strong>Chỉ số giá tiêu dùng (CPI)</strong> của Cục Thống kê Việt Nam và dữ liệu tiếp cận tài chính
+            <strong>World Bank Global Findex</strong> để tìm nguyên nhân thiếu hụt cuối tháng và đề xuất giải pháp thực tế.
+          </p>
+          <div class="hero-actions">
+            <a href="#survey" class="btn btn-primary">Khảo sát &amp; Nhật ký chi tiêu</a>
+            <a href="#tools" class="btn btn-secondary">Dùng công cụ lập ngân sách</a>
+          </div>
+          <div class="ethics-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>Dữ liệu nhóm thu thập tuân thủ nguyên tắc <strong>ẩn danh hoàn toàn</strong> và <strong>có sự đồng ý</strong> của người tham gia.</span>
+          </div>
+        </div>
+
+        <!-- Key Source Highlights Card -->
+        <div class="card hero-stats-card">
+          <div class="card-head-compact">
+            <span class="kicker">Bối cảnh số liệu tham chiếu</span>
+            <span class="pill-source">2024 – 2025</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-item">
+              <span class="kpi-label">CPI Việt Nam 2024</span>
+              <strong class="kpi-value">+3,63%</strong>
+              <span class="kpi-sub">Hàng ăn &amp; dịch vụ ăn uống +4,03%</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-label">CPI Việt Nam 2025</span>
+              <strong class="kpi-value">+3,31%</strong>
+              <span class="kpi-sub">Nhà ở, điện nước, ăn uống tăng giá</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-label">Tài khoản tài chính (VN)</span>
+              <strong class="kpi-value">&gt;70%</strong>
+              <span class="kpi-sub">62% dùng thanh toán số (Global Findex)</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-label">Khả năng ứng phó khẩn cấp</span>
+              <strong class="kpi-value">56%</strong>
+              <span class="kpi-sub">Toàn cầu (Global Findex); nhóm trẻ thấp hơn</span>
+            </div>
+          </div>
+          <div class="hero-card-foot">
+            <span>Nguồn: Cục Thống kê Việt Nam · </span>
+            <a href="https://www.worldbank.org/en/publication/globalfindex" target="_blank" rel="noopener noreferrer">World Bank Global Findex ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: MACRO DATA (CPI & GLOBAL FINDEX) -->
+    <section id="macro" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Bối cảnh kinh tế &amp; Tiếp cận tài chính</span>
+          <h2>Chỉ số giá tiêu dùng (CPI) &amp; Dữ liệu Global Findex</h2>
+          <p>
+            Áp lực tăng giá sinh hoạt kết hợp với thói quen sử dụng thanh toán số nhanh chóng khiến sinh viên dễ
+            "trượt ngân sách" nếu thiếu lớp đệm dự phòng.
+          </p>
+        </div>
+
+        <div class="macro-grid">
+          <!-- World Bank Global Findex Card -->
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>World Bank – Global Findex</h3>
+                <p class="muted-text">Tiếp cận tài chính &amp; Sức khỏe tài chính</p>
+              </div>
+              <a class="link-btn" href="https://www.worldbank.org/en/publication/globalfindex" target="_blank" rel="noopener noreferrer">Trang nguồn ↗</a>
+            </div>
+
+            <div class="bar-metrics">
+              <div class="bar-row">
+                <div class="bar-label"><span>Sở hữu tài khoản chính thức (Toàn cầu)</span><strong>79%</strong></div>
+                <div class="bar-track"><div class="bar-fill" style="width:79%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label"><span>Sở hữu tài khoản chính thức (Việt Nam)</span><strong>&gt;70%</strong></div>
+                <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label"><span>Thanh toán số ở người trưởng thành (Việt Nam)</span><strong>62%</strong></div>
+                <div class="bar-track"><div class="bar-fill accent-cyan" style="width:62%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label"><span>Có thể xoay tiền khẩn cấp đáng tin cậy (Toàn cầu)</span><strong>56%</strong></div>
+                <div class="bar-track"><div class="bar-fill accent-warn" style="width:56%"></div></div>
+              </div>
+            </div>
+
+            <ul class="insight-list">
+              <li><strong>Nghịch lý số hóa ở sinh viên:</strong> Nhóm trẻ (15–24 tuổi) có tỷ lệ dùng điện thoại và ví điện tử cao, nhưng tỷ lệ tiết kiệm chính thức và quỹ dự phòng lại thấp hơn nhóm lao động lớn tuổi.</li>
+              <li><strong>Rủi ro thiếu hụt đột xuất:</strong> Khi phát sinh chi phí bất ngờ (ốm đau, sửa xe, học phí), nhóm trẻ thường phải dựa vào gia đình/bạn bè hoặc vay ngắn hạn thiếu ổn định.</li>
+            </ul>
+          </article>
+
+          <!-- CPI Card + Interactive Inflation Simulator -->
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>Cục Thống kê – Chỉ số giá tiêu dùng (CPI)</h3>
+                <p class="muted-text">Áp lực giá lên các nhóm chi tiêu thiết yếu của sinh viên</p>
+              </div>
+              <span class="pill-source">CPI 2024–2025</span>
+            </div>
+
+            <div class="cpi-compare">
+              <div class="cpi-box">
+                <span class="muted-text">CPI bình quân 2024</span>
+                <strong>+3,63%</strong>
+                <small>Lạm phát cơ bản: +2,71%</small>
+              </div>
+              <div class="cpi-box">
+                <span class="muted-text">CPI bình quân 2025</span>
+                <strong>+3,31%</strong>
+                <small>Lạm phát cơ bản: +3,19%</small>
+              </div>
+            </div>
+
+            <div class="cpi-sim">
+              <h4>Mô phỏng tác động CPI lên chi tiêu hàng tháng</h4>
+              <div class="sim-controls">
+                <label for="sim-budget">Ngân sách tháng hiện tại (VNĐ): <strong id="sim-budget-label">4.500.000 đ</strong></label>
+                <input id="sim-budget" type="range" min="2000000" max="10000000" step="250000" value="4500000" />
+              </div>
+              <div class="sim-result" id="sim-result"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SURVEY & EXPENSE DIARY -->
+    <section id="survey" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Dữ liệu nhóm tự thu (Ẩn danh · Có đồng ý)</span>
+          <h2>Khảo sát thói quen &amp; Nhật ký chi tiêu sinh viên</h2>
+          <p>
+            Biểu đồ bên dưới được tính trực tiếp từ bộ dữ liệu hiện tại (gồm mẫu minh họa ban đầu và các phiếu bạn nhập
+            thêm hoặc tải lên từ file <code>.csv</code> / <code>.json</code>).
+          </p>
+        </div>
+
+        <!-- Live Analytics Overview -->
+        <div class="analytics-grid">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Cơ cấu chi tiêu trung bình</h3>
+                <p class="muted-text" id="dataset-badge">Đang hiển thị bộ dữ liệu nhóm (N = 0)</p>
+              </div>
+              <div class="upload-inline">
+                <input id="dataset-file-input" type="file" accept=".csv,.json" hidden />
+                <button id="upload-dataset-btn" class="btn btn-secondary btn-sm" type="button">Tải CSV/JSON nhóm</button>
+                <button id="export-csv-btn" class="btn btn-secondary btn-sm" type="button">Xuất CSV</button>
+              </div>
+            </div>
+
+            <div class="donut-wrap">
+              <svg id="donut-chart" viewBox="0 0 220 220" class="donut-svg" aria-label="Biểu đồ cơ cấu chi tiêu"></svg>
+              <div id="donut-legend" class="donut-legend"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Tần suất thiếu hụt &amp; Nguyên nhân chính</h3>
+                <p class="muted-text">Tổng hợp tự động từ phiếu khảo sát ẩn danh</p>
+              </div>
+              <span id="shortage-rate-badge" class="badge-warn">0% từng thiếu hụt</span>
+            </div>
+            <div id="causes-chart" class="causes-chart"></div>
+          </div>
+        </div>
+
+        <!-- Tabs: Anonymous Survey Form vs Personal Expense Diary -->
+        <div class="workspace-tabs">
+          <button class="ws-tab active" data-ws="form" type="button">1. Phiếu khảo sát ẩn danh (Thu thập dữ liệu nhóm)</button>
+          <button class="ws-tab" data-ws="diary" type="button">2. Nhật ký chi tiêu hàng ngày (Theo dõi cá nhân)</button>
+        </div>
+
+        <!-- Tab 1: Survey Form -->
+        <div id="ws-form" class="card ws-panel">
+          <form id="survey-form" class="survey-form">
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="sv-year">Sinh viên năm</label>
+                <select id="sv-year">
+                  <option value="Năm 1">Năm 1</option>
+                  <option value="Năm 2" selected>Năm 2</option>
+                  <option value="Năm 3">Năm 3</option>
+                  <option value="Năm 4+">Năm 4+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sv-housing">Hình thức ở</label>
+                <select id="sv-housing">
+                  <option value="Thuê trọ">Thuê trọ</option>
+                  <option value="Ký túc xá">Ký túc xá</option>
+                  <option value="Ở cùng gia đình">Ở cùng gia đình</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sv-income">Nguồn tiền / tháng (nghìn đ)</label>
+                <input id="sv-income" type="number" min="500" max="30000" step="100" value="4500" required />
+              </div>
+            </div>
+
+            <div class="form-grid-5">
+              <div class="form-group">
+                <label for="sv-rent">Nhà trọ &amp; điện nước (k đ)</label>
+                <input id="sv-rent" type="number" min="0" step="50" value="1600" required />
+              </div>
+              <div class="form-group">
+                <label for="sv-food">Ăn uống &amp; cà phê (k đ)</label>
+                <input id="sv-food" type="number" min="0" step="50" value="1800" required />
+              </div>
+              <div class="form-group">
+                <label for="sv-study">Học tập &amp; đi lại (k đ)</label>
+                <input id="sv-study" type="number" min="0" step="50" value="550" required />
+              </div>
+              <div class="form-group">
+                <label for="sv-shop">Mua sắm &amp; giải trí (k đ)</label>
+                <input id="sv-shop" type="number" min="0" step="50" value="650" required />
+              </div>
+              <div class="form-group">
+                <label for="sv-save">Tiết kiệm / Dự phòng (k đ)</label>
+                <input id="sv-save" type="number" min="0" step="50" value="200" required />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="sv-shortage">Mức độ thiếu hụt cuối tháng</label>
+                <select id="sv-shortage">
+                  <option value="Thường xuyên">Thường xuyên thiếu hụt</option>
+                  <option value="Thỉnh thoảng" selected>Thỉnh thoảng thiếu hụt</option>
+                  <option value="Không">Đủ chi tiêu / Có dư</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sv-cause">Nguyên nhân chính gây thiếu hụt</label>
+                <select id="sv-cause">
+                  <option value="Chi tiêu cảm tính / mua sắm online">Chi tiêu cảm tính / mua sắm online</option>
+                  <option value="Giá ăn uống &amp; trọ tăng (CPI)">Giá ăn uống &amp; nhà trọ tăng (CPI)</option>
+                  <option value="Không ghi chép &amp; lập kế hoạch">Không ghi chép &amp; lập kế hoạch</option>
+                  <option value="Chi phí phát sinh đột xuất">Chi phí phát sinh đột xuất (bệnh, sửa xe...)</option>
+                  <option value="Ăn ngoài &amp; trà sữa/cà phê nhiều">Ăn ngoài &amp; đồ uống lặt vặt nhiều</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="consent-box">
+              <input id="sv-consent" type="checkbox" required />
+              <span>Tôi xác nhận thông tin trên hoàn toàn <strong>ẩn danh</strong> (không thu tên, MSSV, số điện thoại) và <strong>đồng ý</strong> đóng góp vào dữ liệu nghiên cứu của nhóm.</span>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Gửi phiếu khảo sát ẩn danh</button>
+              <button id="reset-demo-btn" type="button" class="btn btn-secondary">Khôi phục mẫu gốc</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 2: Personal Daily Expense Diary -->
+        <div id="ws-diary" class="card ws-panel" hidden>
+          <div class="diary-grid">
+            <form id="diary-form" class="diary-form">
+              <h3>Ghi nhật ký chi tiêu</h3>
+              <div class="form-group">
+                <label for="dy-note">Khoản chi</label>
+                <input id="dy-note" type="text" placeholder="Ví dụ: Cơm trưa, Tiền trọ, Trà sữa..." required />
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="dy-cat">Danh mục</label>
+                  <select id="dy-cat">
+                    <option value="Ăn uống">Ăn uống</option>
+                    <option value="Nhà trọ &amp; Điện nước">Nhà trọ &amp; Điện nước</option>
+                    <option value="Học tập &amp; Đi lại">Học tập &amp; Đi lại</option>
+                    <option value="Mua sắm &amp; Giải trí">Mua sắm &amp; Giải trí</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="dy-amount">Số tiền (VNĐ)</label>
+                  <input id="dy-amount" type="number" min="1000" step="1000" placeholder="35000" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Thêm vào nhật ký</button>
+            </form>
+
+            <div class="diary-log-wrap">
+              <div class="diary-summary">
+                <span>Tổng đã ghi: <strong id="dy-total">0 đ</strong></span>
+                <button id="dy-clear-btn" class="link-btn" type="button">Xóa nhật ký</button>
+              </div>
+              <ul id="dy-list" class="diary-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ROOT CAUSES -->
+    <section id="causes" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Phân tích chuyên sâu</span>
+          <h2>4 nguyên nhân chính dẫn đến thiếu hụt chi tiêu</h2>
+          <p>Kết hợp từ dữ liệu khảo sát sinh viên, áp lực giá CPI và các phát hiện về hành vi tài chính của Global Findex.</p>
+        </div>
+
+        <div class="causes-cards">
+          <article class="card cause-card">
+            <span class="num-badge">01</span>
+            <h3>Áp lực tăng giá thiết yếu (CPI)</h3>
+            <p>Theo Cục Thống kê, CPI bình quân năm 2024 (+3,63%) và 2025 (+3,31%) bị đẩy lên chủ yếu bởi nhóm hàng ăn uống và nhà ở – điện nước, vốn chiếm hơn 65% tổng chi của sinh viên xa nhà.</p>
+          </article>
+
+          <article class="card cause-card">
+            <span class="num-badge">02</span>
+            <h3>Thanh toán số quá nhanh – "Mất cảm giác tiền ra"</h3>
+            <p>62% người trưởng thành Việt Nam dùng thanh toán số (Global Findex). Việc quét QR và mua sắm qua sàn TMĐT chỉ mất vài giây khiến các khoản chi nhỏ (trà sữa, ship đồ ăn) tích tụ thành thâm hụt lớn.</p>
+          </article>
+
+          <article class="card cause-card">
+            <span class="num-badge">03</span>
+            <h3>Thiếu quỹ dự phòng khẩn cấp</h3>
+            <p>Global Findex chỉ ra thanh niên có tỷ lệ tiết kiệm chính thức thấp. Khi phát sinh sự cố (hỏng xe, ốm đau), sinh viên không có quỹ đệm và dễ rơi vào vòng xoáy vay bạn bè hoặc trả góp.</p>
+          </article>
+
+          <article class="card cause-card">
+            <span class="num-badge">04</span>
+            <h3>Chi tiêu dồn đầu tháng, thiếu theo dõi</h3>
+            <p>Không chia hạn mức theo tuần hoặc không ghi nhật ký chi tiêu khiến tuần đầu tháng chi 40–50% ngân sách, dẫn tới hụt tiền ăn vào tuần cuối tháng.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: RECOMMENDED TOOLS & BUDGET PLANNER -->
+    <section id="tools" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Đề xuất giải pháp &amp; Công cụ thực hành</span>
+          <h2>Bộ tính ngân sách &amp; Lộ trình chống thiếu hụt</h2>
+          <p>Nhập ngân sách hàng tháng để tự động chia hạn mức theo quy tắc thực chiến dành riêng cho sinh viên.</p>
+        </div>
+
+        <div class="planner-grid">
+          <div class="card planner-input-card">
+            <h3>Thiết lập ngân sách tháng của bạn</h3>
+            <div class="form-group">
+              <label for="pl-income">Tổng tiền nhận / làm thêm mỗi tháng (VNĐ)</label>
+              <input id="pl-income" type="number" min="1000000" step="100000" value="4500000" />
+            </div>
+            <div class="form-group">
+              <label for="pl-fixed">Chi phí cố định (Nhà trọ, điện nước, gửi xe, học phí chia tháng)</label>
+              <input id="pl-fixed" type="number" min="0" step="100000" value="1600000" />
+            </div>
+            <div class="form-group">
+              <label for="pl-save-pct">Tỷ lệ trích quỹ dự phòng ngay khi nhận tiền (%)</label>
+              <input id="pl-save-pct" type="range" min="5" max="30" step="1" value="10" />
+              <span class="muted-text">Đang chọn: <strong id="pl-save-pct-label">10%</strong> (Khuyến nghị tối thiểu 10% theo nguyên tắc Global Findex về sức khỏe tài chính)</span>
+            </div>
+          </div>
+
+          <div class="card planner-output-card">
+            <h3>Hạn mức an toàn đề xuất</h3>
+            <div id="planner-results" class="planner-results"></div>
+          </div>
+        </div>
+
+        <div class="tools-recommend">
+          <article class="card rec-card">
+            <h4>1. Tách 2 tài khoản / ví riêng biệt</h4>
+            <p>Tận dụng hạ tầng thanh toán số miễn phí: 1 tài khoản "Chi tiêu tuần" và 1 tài khoản/túi "Dự phòng khẩn cấp" không liên kết app mua sắm.</p>
+          </article>
+          <article class="card rec-card">
+            <h4>2. Quy tắc "Hạn mức ngày" + Nhật ký 30 giây</h4>
+            <p>Thay vì nhớ ngân sách cả tháng, chỉ cần giữ chi tiêu ăn uống &amp; lặt vặt dưới hạn mức ngày và ghi lại ngay trên tab Nhật ký.</p>
+          </article>
+          <article class="card rec-card">
+            <h4>3. Đệm trượt giá +3,5% theo CPI</h4>
+            <p>Khi lập dự trù đầu học kỳ, cộng thêm 3–4% dự phòng biến động giá thực phẩm và điện nước dựa trên xu hướng CPI 2024–2025.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SOURCES & METHODOLOGY -->
+    <section id="sources" class="section section-tinted">
+      <div class="container">
+        <div class="card sources-card">
+          <h2>Nguồn dữ liệu &amp; Phương pháp thực hiện</h2>
+          <div class="sources-grid">
+            <div>
+              <h4>1. World Bank – Global Findex Database</h4>
+              <p class="muted-text">Dữ liệu chuẩn toàn cầu về tiếp cận tài chính, sở hữu tài khoản, thanh toán số và khả năng ứng phó khẩn cấp.</p>
+              <a href="https://www.worldbank.org/en/publication/globalfindex" target="_blank" rel="noopener noreferrer">https://www.worldbank.org/en/publication/globalfindex ↗</a>
+            </div>
+            <div>
+              <h4>2. Cục Thống kê Việt Nam (NSO / GSO)</h4>
+              <p class="muted-text">Số liệu Chỉ số giá tiêu dùng (CPI) bình quân năm 2024 (+3,63%) và năm 2025 (+3,31%), cơ cấu nhóm hàng ăn uống và nhà ở.</p>
+            </div>
+            <div>
+              <h4>3. Khảo sát &amp; Nhật ký chi tiêu của nhóm</h4>
+              <p class="muted-text">Thu thập ẩn danh, không lưu định danh cá nhân, có xác nhận đồng ý trước khi tổng hợp vào biểu đồ phân tích.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Đề tài 1: Quản lý chi tiêu của sinh viên · Phục vụ tại <code>localhost:15000</code></p>
+      <a href="#top" class="link-btn">Lên đầu trang ↑</a>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
