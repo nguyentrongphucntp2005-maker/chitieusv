@@ -5,3 +5,5 @@ git-version.txt
 server.ps1
 start.bat
 bai_thuc_hanh_5/
+deploy-log*.txt
+state*.txt
