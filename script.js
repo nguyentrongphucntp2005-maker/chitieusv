@@ -1,5 +1,6 @@
 (() => {
   const root = document.documentElement;
+  root.classList.add("js"); // enables scroll-reveal animations safely (no-JS = no hiding)
   const STORAGE_SURVEY = "sv_survey_data_v1";
   const STORAGE_DIARY = "sv_diary_data_v1";
 
@@ -443,4 +444,19 @@
   renderAnalytics();
   renderDiary();
   updatePlanner();
+
+  /* ---------- Scroll Reveal ---------- */
+  const revealSections = document.querySelectorAll(".section");
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+  );
+  revealSections.forEach((sec) => revealObserver.observe(sec));
 })();
