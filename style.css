@@ -983,15 +983,4 @@ code {
   transform-origin: right;
   transition: transform 0.3s ease;
 }
-
-/* Progress bar styling */
-.progress-bar {
-  display: inline-block;
-  height: 4px;
-  background: var(--accent);
-}
-.progress-bar--green { background: #16a34a; }
-.progress-bar--yellow { background: #f59e0b; }
-.progress-bar--red { background: #ef4444; }
-
 .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
