@@ -438,6 +438,127 @@
     `;
   }
 
+
+  // ---------- Subscription tracker ----------
+  const subscriptionsSum = 0;
+  const SUBSCRIPTIONS = [
+    { label: '4G – 4 000 đ/tháng', cost: 4000 },
+    { label: 'Music – 2 500 subscription', cost: 2500 },
+    { label: 'Cloud storage – 3 000 đ/tháng', cost: 3000 },
+    { label: 'Learning app – 1 500 đ/tháng', cost: 1500 },
+  ];
+
+  function addSubscriptions() {
+    document.getElementById('subscriptions-list').innerHTML = '';
+    const list = document.createElement('ul');
+    list.className = 'subscriptions-list';
+    SUBSCRIPTIONS.forEach((sub) => {
+      const opt = document.createElement('option');
+      opt.value = sub.cost;
+      opt.textContent = `${sub.label} – ${sub.cost} đ/tháng`;
+      list.appendChild(opt);
+    });
+    document.getElementById('subscriptions-list').appendChild(list);
+
+    document.getElementById('subscriptions-toggle').addEventListener('change', () => {
+      const checked = document.getElementById('subscriptions-toggle').checked;
+      if (checked) {
+        subscriptionsSum += SUBSCRIPTIONS.reduce((sum, s) => sum + s.cost, 0);
+        renderSubscriptions();
+      } else {
+        subscriptionsSum = 0;
+        renderSubscriptions();
+      }
+    });
+  }
+
+  function renderSubscriptions() {
+    const container = document.getElementById('subscriptions-output');
+    if (!container) return;
+    container.innerHTML = '';
+    if (subscriptionsSum === 0) {
+      container.innerHTML = '<li>Chưa chọn bất kỳ gói trừ tự động.</li>';
+    } else {
+      container.innerHTML = `
+        <ul class="list-subscriptions">
+          ${SUBSCRIPTIONS.map((s, i) => `
+            <li>
+              <label><input type="checkbox" data-idx="${i}" data-cost="${s.cost}"></label>
+              <strong>${s.label}</strong>
+            </li>
+          `).join('')}
+        </ul>
+        <div class="total"><strong>${fmtVnd(subscriptionsSum)}</strong></div>
+      `;
+    }
+  }
+
+  // Hook into the tools-recommend cards
+  document.querySelectorAll('.rec-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const title = card.querySelector('h4').textContent || '';
+      if (title.includes('Tách')) {
+        document.getElementById('subscriptions-toggle').checked = true;
+      } else if (title.includes('Quy')) {
+        document.getElementById('subscriptions-toggle').checked = false;
+      }
+    });
+  });
+
+  // Initialize on load
+  // ---------- Conversion tool ----------
+  const convRates = {
+    trà sữa: { hours: 4 },
+    ship:    { hours: 2 },
+    online:  { meals: 1 }
+  };
+
+  function convertToItem(name, priceVnd) {
+    const rate = convRates[name];
+    if (!rate) return '';
+    if (rate.hours !== undefined) return `${name}: ${rate.hours} giờ làm thêm`;
+    else return `${name}: ${rate.meals} bữa cơm trưa`;
+  }
+
+  document.getElementById('conv-item-name').addEventListener('input', e => {
+    const name = document.getElementById('conv-item-name').value.trim().toLowerCase();
+    document.getElementById('conv-price').focus();
+  });
+
+  document.getElementById('conv-price').addEventListener('input', e => {
+    const price = Number(e.target.value);
+    const result = convertToItem(document.getElementById('conv-item-name').value, price);
+    document.getElementById('conv-result').textContent = result;
+  });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    renderAnalytics();
+    renderDiary();
+    updatePlanner();
+    addSubscriptions();
+    updateDailyLimit();
+  })
+}
+
+// ---------- Daily limit for today ----------
+function updateDailyLimit() {
+  const diaryEntries = JSON.parse(localStorage.getItem(STORAGE_DIARY)) || [];
+  // Filter entries for today ("Hôm nay") and category "Ăn uống"
+  const todayEntries = diaryEntries.filter(e => e.time.includes('Hôm nay') && e.cat === 'Ăn uống');
+  const totalSpentToday = todayEntries.reduce((s, e) => s + Number(e.amount || 0), 0);
+  // Safe default daily limit (replace with real value if you have it)
+  const dailyLimit = 5000;
+  const remaining = Math.max(0, dailyLimit - totalSpentToday);
+  document.getElementById('daily-limit').textContent = `Hạn mức an toàn/ngày: ${fmtVnd(dailyLimit)} đ`;
+  // Update progress bar widths (simple heuristic)
+  const greenBar = document.querySelector('.progress-bar--green');
+  const yellowBar = document.querySelector('.progress-bar--yellow');
+  const redBar = document.querySelector('.progress-bar--red');
+  if (greenBar) greenBar.style.width = `${Math.min(100, (remaining / dailyLimit * 100))}%`;
+  if (yellowBar) yellowBar.style.width = `${Math.min(100, ((remaining / dailyLimit) * 80))}%`;
+  if (redBar) redBar.style.width = `${Math.min(100, ((remaining / dailyLimit) * 20))}%`;
+}
+
   [plIncome, plFixed, plSavePct].forEach((el) => el.addEventListener("input", updatePlanner));
 
   /* Initial Render */

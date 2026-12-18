@@ -69,6 +69,11 @@
             <a href="#survey" class="btn btn-primary">Khảo sát &amp; Nhật ký chi tiêu</a>
             <a href="#tools" class="btn btn-secondary">Dùng công cụ lập ngân sách</a>
           </div>
+
+        <div id="daily-limit">
+          <span>Hạn mức an toàn/ngày: 0 đ</span>
+          <span class="progress-bar progress-bar--yellow">0%</span>
+        </div>
           <div class="ethics-note">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -243,7 +248,48 @@
         </div>
 
         <!-- Tabs: Anonymous Survey Form vs Personal Expense Diary -->
-        <div class="workspace-tabs">
+        <section id="conv-table" style="margin-top:1rem;">
+  <h3>Quy đổi chi tiêu cảm tính</h3>
+  <table class="conv-table">
+    <thead>
+      <tr><th>Món đồ định mua (item)</th><th>Giá hiện tại (đ)</th><th>Kết quả quy đổi</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>trà sữa</td><td>40000</td><td>4 giờ làm thêm</td></tr>
+      <tr><td>ship đơn hàng online</td><td>2000</td><td>2 giờ làm thêm</td></tr>
+      <tr><td>cà phê lặt vặt</td><td>1500</td><td>1 bữa cơm trưa</td></tr>
+    </tbody
+  </table>
+
+  <div id="conv-item-name"></div>
+  <input id="conv-price" type="number" placeholder="Giá (đ)">
+  <div id="conv-result"></div>
+</section>
+
+<section id="conv-table" style="margin-top:1rem;">
+  <h3>Quy đổi chi tiêu cảm tính</h3>
+  <table class="conv-table">
+    <thead>
+      <tr><th>Món đồ định mua (item)</th><th>Giá hiện tại (đ)</th><th>Kết quả quy đổi</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>trà sữa</td><td>40000</td><td>4 giờ làm thêm</td></tr>
+      <tr><td>ship đơn hàng online</td><td>2000</td><td>2 giờ làm thêm</td></tr>
+      <tr><td>cà phê lặt vặt</td><td>1500</td><td>1 bữa cơm trưa</td></tr>
+    </tbody>
+  </table>
+
+  <div id="conv-item-name"></div>
+  <input id="conv-price" type="number" placeholder="Giá (đ)">
+  <div id="conv-result"></div>
+
+  <div class="workspace-tabs">
+  <button class="ws-tab active" data-ws="form" type="button">1. Phiếu khảo sát ẩn danh (Thu thập dữ liệu nhóm)</button>
+  <button class="ws-tab" data-ws="diary" type="button">2. Nhật ký chi tiêu hàng ngày (Theo dõi cá nhân)</button>
+  <label class="consent-box"><input id="sv-consent" type="checkbox" required /><span>Tôi xác nhận thông tin trên hoàn toàn <strong>ẩn danh</strong> (không thu tên, MSSV, số điện thoại) và <strong>đồng ý</strong> đóng góp vào dữ liệu nghiên cứu của nhóm.</span></label>
+  <div id="subscriptions-toggle"></div>
+  <ul id="subscriptions-list"></ul>
+</div>
           <button class="ws-tab active" data-ws="form" type="button">1. Phiếu khảo sát ẩn danh (Thu thập dữ liệu nhóm)</button>
           <button class="ws-tab" data-ws="diary" type="button">2. Nhật ký chi tiêu hàng ngày (Theo dõi cá nhân)</button>
         </div>
